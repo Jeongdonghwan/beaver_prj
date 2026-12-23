@@ -1,0 +1,5 @@
+User-Agent: *
+Allow: /
+Disallow: /*?_rsc=
+Disallow: /*/index.txt
+Sitemap: https://www.koreaclean.co.kr/sitemap.xml
