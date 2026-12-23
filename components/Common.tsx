@@ -76,6 +76,8 @@ export const LogoMark = () => (
 );
 
 const NAV = [[LIST.A, LIST_NAME.A], [LIST.B, LIST_NAME.B]] as const;
+// 메뉴에 더한 것(2026-12-23 사용자 지시 "GNB 메뉴를 늘려 달라") — 새 페이지를 만들지 않고 메인의 구역과 소개 페이지로 간다. 좁은 화면에서는 알약 아래 한 줄(.gnb-m)로
+const NAV_X = [['/#find', '누수탐지·공사'], ['/#restore', '누수복구·도배'], ['/#flow', '작업 순서'], ['/#faq', '자주 묻는 질문'], ['/about/', '소개']] as const;
 
 export const Header = () => (
   <header className="hd">
@@ -86,9 +88,11 @@ export const Header = () => (
       </a>
       <nav aria-label="주 메뉴">
         {NAV.map(([h, t]) => <a key={h} href={h}>{t}</a>)}
+        {NAV_X.map(([h, t]) => <a key={h} href={h} className="x">{t}</a>)}
         <a href={tel} className="cta" aria-label={`전화 ${CONTACT.phone}`}><IconPhone /><span>{CONTACT.phone}</span></a>
       </nav>
     </div>
+    <div className="gnb-m" role="navigation" aria-label="주 메뉴 더 보기">{NAV_X.map(([h, t]) => <a key={h} href={h}>{t}</a>)}</div>
   </header>
 );
 

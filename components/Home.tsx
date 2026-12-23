@@ -54,18 +54,18 @@ export function Home() {
         <dl className="cells four">{[['하는 작업', '누수탐지 · 누수공사 · 누수복구 · 누수도배'], ['작업 순서', '원인 확인 · 철거 · 건조 · 바탕 정리 · 도배'], ['지역', '동탄 · 수원 · 용인 · 오산'], ['비용·문의', `현장 확인 뒤 안내 · 전화 ${CONTACT.phone}`]].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
       </div></section>
 
-      <section className="sec pale"><div className="w">
+      <section className="sec pale" id="find"><div className="w">
         <h2><em>누수탐지·누수공사</em> — 새는 곳을 찾아 고치는 작업</h2>
         <table className="rows"><thead><tr><th>작업</th><th>이럴 때</th><th>하는 일</th></tr></thead>
           <tbody>{KINDS[1].map((r) => <tr key={r[0]}><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table>
       </div></section>
-      <section className="sec dark"><div className="w">
+      <section className="sec dark" id="restore"><div className="w">
         <h2><em>누수복구·누수도배</em> — 젖은 천장과 벽을 되돌리는 작업</h2>
         <table className="rows"><thead><tr><th>작업</th><th>이럴 때</th><th>하는 일</th></tr></thead>
           <tbody>{KINDS[2].map((r) => <tr key={r[0]}><th>{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}</tbody></table>
       </div></section>
 
-      <section className="sec"><div className="w">
+      <section className="sec" id="flow"><div className="w">
         <h2>작업 순서</h2>
         <ol className="steps">{FLOW.map(([t, d], i) => <li key={t} className="st"><h3><span className="n">{i + 1}.</span> {t}</h3><p>{d}</p></li>)}</ol>
         <div className="shots">
