@@ -29,5 +29,5 @@ export const shareMeta = (key: string, alt: string, o: { title?: string; descrip
 };
 
 // 서치어드바이저(네이버)·서치콘솔(구글) 소유확인 — content 값만. 배포할 때 받는다
-export const NAVER_VERIFY = '';
-export const GOOGLE_VERIFY = '';
+export const NAVER_VERIFY = '9db8514bbfc534857eff14874ad14bd46a0a5fa6';
+export const GOOGLE_VERIFY = 'r84gV0QqjNjkad6BKX1H7r6yrlfm1phP9-l6IN4Jc3M';
