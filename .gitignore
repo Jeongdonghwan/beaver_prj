@@ -1,0 +1,17 @@
+node_modules
+.next
+out
+__pycache__/
+tsconfig.tsbuildinfo
+.lastmod.json
+.deploy.git/
+public/og/
+.shots/
+.env*
+source/photos_raw/
+
+# 점검 보고서·교차 점검 기록(사업자 정보가 인용될 수 있어 저장소에 넣지 않는다)
+CHECK-REPORT-DATA.md
+CROSS-CHECK.md
+# 원본 자료(사업자등록증 내용·사업장 주소가 든 FACTS, 블로그 원문·원본 사진)
+source/
