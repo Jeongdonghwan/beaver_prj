@@ -15,7 +15,7 @@ export const BUSINESS = { name: BRAND, owner: '최혜민', regNo: '202-57-00954'
 // 영업 지역 — 블로그 안내 이미지의 "동탄 · 수원 · 용인 · 오산". 먼저 여는 글은 용인·오산·동탄
 export const AREAS = ['용인', '오산', '동탄', '수원'];
 
-export const UPDATED = '2026-12-23'; // 본문 개정일 — 실제 lastmod 는 scripts/postbuild.py 가 본문 해시로 정한다
+export const UPDATED = '2026-12-24'; // 본문 개정일 — 실제 lastmod 는 scripts/postbuild.py 가 본문 해시로 정한다
 
 export const tel = `tel:${CONTACT.phone.replace(/[^0-9]/g, '')}`;
 

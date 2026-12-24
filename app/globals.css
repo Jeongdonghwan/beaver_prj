@@ -56,12 +56,13 @@ section[id]{scroll-margin-top:120px}
 .page-lead a{color:var(--lime);text-decoration:underline;text-underline-offset:3px}
 .actions{margin-top:26px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px}
-.hc-call{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px 0 20px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:800;font-size:16.5px;white-space:nowrap;box-shadow:0 12px 30px rgba(6,12,80,.35);transition:transform .35s var(--ease),box-shadow .3s}
-.hc-call:hover{transform:translateY(-3px)}
+.hc-call,.hc-sms{display:inline-flex;align-items:center;gap:10px;height:56px;padding:0 24px 0 20px;border-radius:999px;background:var(--lime);color:var(--navy);font-weight:800;font-size:16.5px;white-space:nowrap;box-shadow:0 12px 30px rgba(6,12,80,.35);transition:transform .35s var(--ease),box-shadow .3s}
+.hc-call:hover,.hc-sms:hover{transform:translateY(-3px)}
+.hc-sms{background:#fff}
 .hc-ico{display:grid;place-items:center}
-.hc-call > span:last-child{display:flex;align-items:baseline;gap:8px}
-.hc-call small{font-size:14px;font-weight:700}
-.hc-call b{font-weight:800;font-feature-settings:'tnum';letter-spacing:-.02em}
+.hc-call > span:last-child,.hc-sms > span:last-child{display:flex;align-items:baseline;gap:8px}
+.hc-call small,.hc-sms small{font-size:14px;font-weight:700}
+.hc-call b,.hc-sms b{font-weight:800;font-feature-settings:'tnum';letter-spacing:-.02em}
 
 /* 떠 있는 카드 — 실제 작업 사진과 작업 순서 */
 .cluster{position:relative;height:452px;margin-top:40px}
@@ -234,7 +235,8 @@ section[id]{scroll-margin-top:120px}
 .end p{margin-top:16px;color:rgba(255,255,255,.84);max-width:30em}
 .end .hc-call{height:auto;padding:0;background:none;box-shadow:none;color:var(--lime);white-space:normal}
 .end .hc-call:hover{transform:none}
-.end .hc-ico{display:none}
+.end .hc-call .hc-ico{display:none}
+.end .hero-cta{align-items:center;gap:18px 28px}
 .end .hc-call > span:last-child{display:block}
 .end .hc-call small{display:block;font-size:15px;color:#fff}
 .end .hc-call b{display:block;font-size:clamp(30px,9.6vw,38px);line-height:1.2;letter-spacing:-.03em;background:linear-gradient(var(--lime),var(--lime)) 0 100%/0 3px no-repeat;transition:background-size .5s var(--ease)}
@@ -253,7 +255,10 @@ section[id]{scroll-margin-top:120px}
 /* 아래 고정 전화 바(모바일) */
 .sticky-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:40;transform:translateY(170%);transition:transform .5s var(--ease)}
 .scrolled .sticky-bar,html:not(.js) .sticky-bar{transform:none}
-.sticky-bar .hc-call{width:100%;justify-content:center;box-shadow:0 12px 34px rgba(8,14,51,.4)}
+.sticky-bar .hero-cta{flex-wrap:nowrap;gap:8px}
+.sticky-bar .hc-call,.sticky-bar .hc-sms{justify-content:center;padding:0 16px;box-shadow:0 12px 34px rgba(8,14,51,.4)}
+.sticky-bar .hc-call{flex:1 1 auto;min-width:0}
+.sticky-bar .hc-call small,.sticky-bar .hc-sms small{display:none}
 
 @media (min-width:900px){
  .w{padding:0 40px}
@@ -275,7 +280,7 @@ section[id]{scroll-margin-top:120px}
  .crumbs{margin-bottom:24px;font-size:14.5px}
  .page-lead{font-size:18.5px;margin-top:22px}
  .actions{margin-top:34px}
- .hc-call{height:62px;padding:0 30px 0 24px;font-size:17.5px}
+ .hc-call,.hc-sms{height:62px;padding:0 30px 0 24px;font-size:17.5px}
  .cluster{height:560px;margin-top:0}
  .c-ph{padding:10px;border-radius:28px}
  .c-ph img{border-radius:19px}
