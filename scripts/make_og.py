@@ -81,6 +81,11 @@ def main():
     for k, P in places.items():
         seg = '-'.join(P['seg']); a = ab[k]['a']
         jobs += [(f'environ-{seg}', f'{label(P)} {W3[a]}', P['admin']), (f'area-{seg}', f'{label(P)} {W3[3 - a]}', P['admin'])]
+    # 키워드 페이지 — 공개일이 적힌 쪽만(data/kw_open.json)
+    kw_open = json.loads((ROOT / 'data' / 'kw_open.json').read_text(encoding='utf-8'))
+    for p in json.loads((ROOT / 'data' / 'pages.json').read_text(encoding='utf-8')):
+        slug = p['kw'].replace(' ', '-')
+        if slug in kw_open: jobs.append((slug, p['kw'], f"{p['city'].split('(')[0]} · {p['cat']}"))
     jobs = [j for j in jobs if force or not (OUT / f'{j[0]}.jpg').exists()]
     skip = {'b09'}   # 세로 사진
     bases = [base(p) for p in sorted((ROOT / 'public' / 'img').glob('b*.webp')) if p.stem not in skip and p.stem in {c['id'] for c in json.loads((ROOT / 'data' / 'cases.json').read_text(encoding='utf-8'))['cases']}] if jobs else []

@@ -87,3 +87,11 @@
 - RSS 50편 = 같은 지역의 A·B 를 번갈아(A 25 · B 25), description = 도입 + 핵심 요약 + 번호 절 + FAQ(질문·답). llms.txt 60줄 = 홈·목록 2·소개 + A 28 · B 28.
 - 배포용 nginx 규칙: `deploy/nginx-koreaclean.conf` (server_name·root·인증서 경로는 자리표시 — 올릴 서버에 맞게). 규칙과 out/ 대조는 `python -I deploy/nginx_check.py out`(nginx 를 돌린 것이 아니라 규칙을 읽어 옮긴 것). 실제 응답은 배포 뒤 파일 머리의 curl 로 확인한다.
 - `public/img/b15.webp` 는 지우지 않았다 — `data/cases.json` 에 들어 있는 사진이고(41장 가운데 하나), 지금 열린 104쪽에서는 뽑히지 않았을 뿐 쪽이 늘면 `pickPhoto` 가 고를 수 있다.
+
+## 키워드 글 — 키워드 개수만큼, 하루 100편 (2026-12-24 사용자 지시)
+- 키워드 3,000개(`data/pages.json`)마다 글 한 편: `content/kw/<slug>.json`(지침 `scripts/write_kw.md`, 소넷 작성 담당), 주소 `/<키워드의 띄어쓰기를 - 로>/`. 화면 `components/KwPage.tsx`, 데이터 `lib/kw.ts`.
+- title `{키워드} {h1 수식어} | 비버누수인테리어`(40자 이하), 경로 `홈 › 시 › 동 › 키워드`(시·동 칸은 그곳의 `/area/…` 글이 열려 있을 때만).
+- 발행 순서 `data/kw_queue.json`(`scripts/kw_queue.py`): A·B 지역 글이 없는 곳(생활권·구 13곳) → A·B 글이 있는 시·생활권 → A·B 글이 있는 동·읍면. 묶음 안에서는 검색수 큰 것 먼저.
+- 점검 `python -I scripts/kw_check.py`(형식·쓰지 않는 말·금액 숫자·글끼리 같은 문장 30% 이하). 공개 `data/kw_open.json`(slug → 공개일) — `python -I scripts/kw_publish.py 100` 이 통과한 글만 하루 100편.
+- 자동 실행: `.github/workflows/daily.yml`. **예약(schedule)은 주석으로 꺼 둔 상태** — 첫 100편 검수가 끝나면 켠다.
+- `비용`·`가격` 키워드 글에도 금액 숫자는 없다(무엇에 따라 달라지는지만). 지역 자료가 없는 생활권·구 글에는 건물·시설 사실을 쓰지 않는다.

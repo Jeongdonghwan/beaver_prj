@@ -8,7 +8,7 @@ import { Actions, Crumb, Crumbs, JsonLd, PhotoTop, Title } from './Common';
 
 // 지역 글 한 편 — A(/environ/…)와 B(/area/…/)가 같은 화면을 쓰고, 키워드 묶음·글·사진만 다르다.
 // 사진: 묶음마다 다른 사진을 쓴다. 그 지역에서 찍은 사진이 아니므로 지역 이름을 붙이지 않는다.
-const PHOTOS: Record<number, string[]> = {
+export const PHOTOS: Record<number, string[]> = {
   1: ['b01', 'b02', 'b11', 'b20', 'b21', 'b23', 'b25', 'b26', 'b27', 'b28', 'b33', 'b34', 'b35', 'b36', 'b39'],
   2: ['b03', 'b04', 'b05', 'b06', 'b07', 'b08', 'b09', 'b10', 'b12', 'b13', 'b14', 'b16', 'b17', 'b18', 'b19', 'b24', 'b29', 'b30', 'b31', 'b32', 'b38', 'b40', 'b41', 'b42', 'b43'],
 };

@@ -24,7 +24,7 @@ for f in (out / 'og').glob('*.jpg'):
         f.unlink(); n += 1
 print('og 정리: 지운 파일', n)
 PY
-REMOTE=$(git remote get-url origin)
+REMOTE=${DEPLOY_REMOTE:-$(git remote get-url origin)}   # 자동 실행(깃허브 액션)에서는 토큰이 든 주소를 DEPLOY_REMOTE 로 받는다
 # 바뀐 파일만 올린다 — deploy 브랜치 최신 커밋 위에 덧붙인다
 GD="$PWD/.deploy.git"
 rm -rf "$GD"; git --git-dir="$GD" init -q -b deploy
