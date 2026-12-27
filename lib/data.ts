@@ -12,7 +12,7 @@ export interface HH { total: number; one: number; family: number; units: string[
 // seg = 주소 칸(['용인'], ['용인','기흥'], ['용인','구갈동']). kind '시' = 용인·오산·동탄(그 아래 곳들의 허브를 겸한다)
 export interface Place { key: string; name: string; city: string; kind: '시' | '동'; parent: string; admin: string; off: string; note: string; seg: string[]; apt: Apt | null; hh: HH | null }
 export interface Case { id: string; space: string; w: number; h: number }
-export interface Doc { h1sub: string; summary: string; lead: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }
+export interface Doc { h1sub: string; desc?: string; summary: string; lead: string; sections: { h: string; p: string }[]; faq: { q: string; a: string }[] }
 
 export const PLACES = placesData.places as unknown as Record<string, Place>;
 export const ALL = Object.values(PLACES);

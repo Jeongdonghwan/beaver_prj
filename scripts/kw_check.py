@@ -13,7 +13,7 @@ sents = lambda t: [x.strip() for x in re.split(r'(?<=[.?!])\s+', t) if len(x.str
 
 def run():
     pages = {p['kw'].replace(' ', '-'): p for p in json.load(open(ROOT / 'data/pages.json', encoding='utf-8'))}
-    bad = defaultdict(list); S = {}; first = {}; subs = {}
+    bad = defaultdict(list); S = {}; first = {}; subs = {}; descs = {}
     for f in sorted((ROOT / 'content/kw').glob('*.json')):
         slug = f.stem; p = pages.get(slug)
         if not p: bad[slug].append('pages.json 에 없는 slug'); continue
@@ -26,10 +26,19 @@ def run():
         b = bad[slug].append
         if not sub or sub in subs: b(f"h1 수식어 없음·중복 '{sub}' ↔ {subs.get(sub)}")
         subs.setdefault(sub, slug)
-        if len(f'{kw} {sub}') > 29: b(f'제목 {len(kw) + 1 + len(sub)}자(29자 이하: 키워드+빈칸+수식어)')
-        head = f'{kw} {sub}'; desc = f'{head}. 문의 {PHONE} {BRAND}'
+        new = 'desc' in d   # 새 형식(2026-12-27): title = `키워드, 질문? 답` 40자 이하 · desc 직접 씀 · 절 4~7
+        if new:
+            if len(f'{kw}, {sub}') > 40: b(f'제목 {len(kw) + 2 + len(sub)}자(40자 이하: 키워드, 질문? 답)')
+            if not re.fullmatch(r'[^?]{4,}\? [^?]{4,}', sub): b(f"h1sub 는 '질문? 답' 꼴 | {sub}")
+            desc = d['desc']
+            if desc in descs: b(f'description 중복 ↔ {descs[desc]}')
+            descs.setdefault(desc, slug)
+            if BRAND in desc or PHONE in desc: b('description 에 상호·전화(직접 쓴 답 문장만)')
+        else:
+            if len(f'{kw} {sub}') > 29: b(f'제목 {len(kw) + 1 + len(sub)}자(29자 이하: 키워드+빈칸+수식어)')
+            desc = f'{kw} {sub}. 문의 {PHONE} {BRAND}'
         if not 45 <= len(desc) <= 80: b(f'description {len(desc)}자')
-        if not 7 <= len(secs) <= 8: b(f'절 {len(secs)}개')
+        if not (4 if new else 7) <= len(secs) <= (7 if new else 8): b(f'절 {len(secs)}개')
         if len({x['h'] for x in secs}) != len(secs): b('소제목 중복')
         if sum(kw in x['h'] for x in secs) > 2: b('키워드 소제목 2개 초과')
         if kw not in secs[0]['h'] or kw not in secs[-1]['h']: b('첫 절·마지막 절 소제목에 키워드 없음')
@@ -49,7 +58,7 @@ def run():
             for e, c in ends.items():
                 if c >= 3: b(f"같은 끝맺음 3회 '{e}' | {x['h']}")
         body = ' '.join([lead, summ] + [x['p'] for x in secs] + [q['a'] for q in faq])
-        every = ' '.join([sub, body] + [x['h'] for x in secs] + [q['q'] for q in faq])
+        every = ' '.join([sub, d.get('desc', ''), body] + [x['h'] for x in secs] + [q['q'] for q in faq])
         n = len(re.sub(r'\s', '', body))
         if n < 1700: b(f'글자 {n}')
         kn = ' '.join([summ] + [f"{x['h']} {x['p']}" for x in secs] + [f"{q['q']} {q['a']}" for q in faq]).count(kw)

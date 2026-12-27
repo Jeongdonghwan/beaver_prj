@@ -31,6 +31,8 @@ export const kwArea = (k: Kw) => (k.P ? k.P.admin : k.unit === '구' ? `경기�
 // title = `{키워드} {h1 수식어} | 상호`(40자 이하, 넘으면 상호를 뺀다 — seo-meta). description 45~80자
 const FACT: Record<number, string> = { 1: '새는 곳부터 확인합니다.', 2: '말린 뒤 마감합니다.' };
 export const kwMeta = (k: Kw, d: Doc) => {
+  // 새 형식(2026-12-27 사용자 결정): 글에 desc 가 있으면 title = `키워드, 질문? 답`(h1sub 가 `질문? 답`), description = 그 글이 직접 쓴 desc
+  if (d.desc) return { title: `${k.kw}, ${d.h1sub}`, description: d.desc };
   const head = `${k.kw} ${d.h1sub}`;
   const title = `${head} | ${BRAND}`.length <= 40 ? `${head} | ${BRAND}` : head;
   const tail = ` 문의 ${CONTACT.phone} ${BRAND}`;
