@@ -44,7 +44,7 @@ def run():
         if kw not in secs[0]['h'] or kw not in secs[-1]['h']: b('첫 절·마지막 절 소제목에 키워드 없음')
         qh = sum(x['h'].endswith('?') for x in secs)
         if not 1 <= qh <= 2: b(f'질문형 절 {qh}개')
-        if len(faq) != 5 or len({q['q'] for q in faq}) != 5: b(f'FAQ {len(faq)}개')
+        if not ((3 if new else 5) <= len(faq) <= 5) or len({q['q'] for q in faq}) != len(faq): b(f'FAQ {len(faq)}개')  # 새 형식 3~5 (2026-12-28 사용자 결정)
         for q in faq:
             ss = re.split(r'(?<=[.?!])\s+', q['a'])
             if len(ss[0]) < 14: b(f"답 첫 문장 짧음 | {q['q']}")
@@ -60,7 +60,7 @@ def run():
         body = ' '.join([lead, summ] + [x['p'] for x in secs] + [q['a'] for q in faq])
         every = ' '.join([sub, d.get('desc', ''), body] + [x['h'] for x in secs] + [q['q'] for q in faq])
         n = len(re.sub(r'\s', '', body))
-        if n < 1700: b(f'글자 {n}')
+        if n < (1300 if new else 1700): b(f'글자 {n}')  # 새 형식 1,300자
         kn = ' '.join([summ] + [f"{x['h']} {x['p']}" for x in secs] + [f"{q['q']} {q['a']}" for q in faq]).count(kw)
         if kn > 20: b(f'키워드 {kn}회')
         if kw not in summ: b('summary 에 키워드 없음')
