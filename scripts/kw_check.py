@@ -13,7 +13,7 @@ sents = lambda t: [x.strip() for x in re.split(r'(?<=[.?!])\s+', t) if len(x.str
 
 def run():
     pages = {p['kw'].replace(' ', '-'): p for p in json.load(open(ROOT / 'data/pages.json', encoding='utf-8'))}
-    bad = defaultdict(list); S = {}; first = {}; subs = {}; descs = {}
+    bad = defaultdict(list); S = {}; first = {}; subs = {}; descs = {}; news = set()   # news: 새 형식 글 — 같은 문장 20% 이하(스킬 §5-7 10번)
     for f in sorted((ROOT / 'content/kw').glob('*.json')):
         slug = f.stem; p = pages.get(slug)
         if not p: bad[slug].append('pages.json 에 없는 slug'); continue
@@ -28,6 +28,7 @@ def run():
         subs.setdefault(sub, slug)
         new = 'desc' in d   # 새 형식(2026-12-27): title = `키워드, 질문? 답` 40자 이하 · desc 직접 씀 · 절 4~7
         if new:
+            news.add(slug)
             if len(f'{kw}, {sub}') > 40: b(f'제목 {len(kw) + 2 + len(sub)}자(40자 이하: 키워드, 질문? 답)')
             if not re.fullmatch(r'[^?]{4,}\? [^?]{4,}', sub): b(f"h1sub 는 '질문? 답' 꼴 | {sub}")
             desc = d['desc']
@@ -43,7 +44,7 @@ def run():
         if sum(kw in x['h'] for x in secs) > 2: b('키워드 소제목 2개 초과')
         if kw not in secs[0]['h'] or kw not in secs[-1]['h']: b('첫 절·마지막 절 소제목에 키워드 없음')
         qh = sum(x['h'].endswith('?') for x in secs)
-        if not 1 <= qh <= 2: b(f'질문형 절 {qh}개')
+        if not 1 <= qh <= (3 if new else 2): b(f'질문형 절 {qh}개')
         if not ((3 if new else 5) <= len(faq) <= 5) or len({q['q'] for q in faq}) != len(faq): b(f'FAQ {len(faq)}개')  # 새 형식 3~5 (2026-12-28 사용자 결정)
         for q in faq:
             ss = re.split(r'(?<=[.?!])\s+', q['a'])
@@ -82,7 +83,7 @@ def run():
     mx = 0
     for (a, c), n in pair.items():
         r = n / max(1, min(len(S[a]), len(S[c]))); mx = max(mx, r)
-        if r > 0.3: bad[a].append(f'같은 문장 {r:.0%} ↔ {c}'); bad[c].append(f'같은 문장 {r:.0%} ↔ {a}')
+        if r > (0.2 if a in news and c in news else 0.3): bad[a].append(f'같은 문장 {r:.0%} ↔ {c}'); bad[c].append(f'같은 문장 {r:.0%} ↔ {a}')
     seen = {}
     for slug, f1 in first.items():
         if f1 in seen: bad[slug].append(f'도입 첫 문장 같음 ↔ {seen[f1]}'); bad[seen[f1]].append(f'도입 첫 문장 같음 ↔ {slug}')
